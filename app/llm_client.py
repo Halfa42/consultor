@@ -21,6 +21,6 @@ def translate(question: str, schema: str) -> str:
     )
 
     if not response.text:
-        raise RuntimeError("El modelo no devolvió una respuesta válida.")
+        raise RuntimeError("El modelo no devolvio una respuesta valida.")
 
     return clean_sql_response(response.text)

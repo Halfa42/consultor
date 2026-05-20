@@ -1,30 +1,30 @@
 USE ecommerce_ai;
 
 INSERT INTO clientes (nombre, email, ciudad, fecha_registro) VALUES
-('Ana López', 'ana@example.com', 'Puebla', '2026-04-02'),
-('Carlos Pérez', 'carlos@example.com', 'CDMX', '2026-04-10'),
-('María Torres', 'maria@example.com', 'Guadalajara', '2026-03-15'),
-('José Ramírez', 'jose@example.com', 'Monterrey', '2026-02-20'),
-('Lucía Gómez', 'lucia@example.com', 'Puebla', '2026-01-05'),
+('Ana Lopez', 'ana@example.com', 'Puebla', '2026-04-02'),
+('Carlos Perez', 'carlos@example.com', 'CDMX', '2026-04-10'),
+('Maria Torres', 'maria@example.com', 'Guadalajara', '2026-03-15'),
+('Jose Ramirez', 'jose@example.com', 'Monterrey', '2026-02-20'),
+('Lucia Gomez', 'lucia@example.com', 'Puebla', '2026-01-05'),
 ('Fernando Ruiz', 'fernando@example.com', 'CDMX', '2025-12-15'),
-('Sofía Hernández', 'sofia@example.com', 'Querétaro', '2026-04-25'),
+('Sofia Hernandez', 'sofia@example.com', 'Querétaro', '2026-04-25'),
 ('Diego Morales', 'diego@example.com', 'Puebla', '2026-05-01');
 
 INSERT INTO categorias (nombre) VALUES
-('Electrónica'),
+('Electronica'),
 ('Hogar'),
 ('Ropa'),
 ('Deportes');
 
 INSERT INTO productos (nombre, id_categoria, precio, stock_actual, stock_minimo, activo) VALUES
 ('Laptop Lenovo', 1, 14500.00, 8, 5, TRUE),
-('Mouse inalámbrico', 1, 350.00, 3, 10, TRUE),
-('Teclado mecánico', 1, 1200.00, 4, 6, TRUE),
-('Silla ergonómica', 2, 4300.00, 12, 4, TRUE),
+('Mouse inalambrico', 1, 350.00, 3, 10, TRUE),
+('Teclado mecanico', 1, 1200.00, 4, 6, TRUE),
+('Silla ergonomica', 2, 4300.00, 12, 4, TRUE),
 ('Escritorio madera', 2, 5200.00, 2, 5, TRUE),
 ('Playera deportiva', 3, 280.00, 40, 15, TRUE),
 ('Tenis running', 4, 1800.00, 6, 8, TRUE),
-('Balón profesional', 4, 650.00, 20, 10, TRUE);
+('Balon profesional', 4, 650.00, 20, 10, TRUE);
 
 INSERT INTO pedidos (id_cliente, fecha_pedido, estado, total) VALUES
 (1, '2026-05-02 10:15:00', 'pagado', 14850.00),
