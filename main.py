@@ -1,7 +1,11 @@
+from curses import error
+
 from app.config import validate_settings
 from app.database import execute_query
 from app.llm_client import translate
 from app.utils import read_file, format_table
+from app.sql_validator import validate_select_only
+from app.database import (execute_query,explain_query,save_audit)
 
 
 SCHEMA_PATH = "database/schema.sql"
@@ -34,19 +38,42 @@ def main():
         if not question:
             print("Escribe una pregunta valida.")
             continue
-
         try:
             sql = translate(question, schema)
+
+            validate_select_only(sql)
 
             print("\nSQL generado:")
             print("-" * 70)
             print(sql)
             print("-" * 70)
 
+            estimated_rows, plan = explain_query(sql)
+
+            print(
+                f"\nFilas estimadas por EXPLAIN: {estimated_rows}"
+            )
+
+            if estimated_rows > 100000:
+                print(
+                    "\nADVERTENCIA: la consulta podría "
+                    "leer más de 100,000 filas."
+                )
+
             columns, rows = execute_query(sql)
+
+            save_audit(
+                question,
+                sql,
+                len(rows)
+            )
 
             print("\nResultados:")
             print(format_table(columns, rows))
+            
+            print("VALIDANDO SQL...")
+            validate_select_only(sql)
+            print("VALIDACION EXITOSA")
 
         except Exception as error:
             print("\nOcurrio un error:")

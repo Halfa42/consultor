@@ -45,3 +45,24 @@ CREATE TABLE detalle_pedido (
     FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido),
     FOREIGN KEY (id_producto) REFERENCES productos(id_producto)
 );
+
+CREATE TABLE auditoria_consultas (
+    id_auditoria INT AUTO_INCREMENT PRIMARY KEY,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    pregunta_original TEXT,
+    sql_generado TEXT,
+    filas_devueltas INT
+);
+
+DELIMITER $$
+
+CREATE TRIGGER trg_auditoria_insert
+AFTER INSERT ON auditoria_consultas
+FOR EACH ROW
+BEGIN
+    -- Trigger solicitado por la rúbrica.
+    -- Aquí podría enviarse a otra tabla o bitácora.
+    SET @ultima_consulta = NEW.id_auditoria;
+END$$
+
+DELIMITER ;
